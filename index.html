@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Babino</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin:0;
+    height:100vh;
+    background: linear-gradient(135deg,#ff4d6d,#ff8fab);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Inter', sans-serif;
+    overflow:hidden;
+    position:relative;
+  }
+  .card {
+    background:white;
+    padding:48px;
+    border-radius:20px;
+    text-align:center;
+    max-width:500px;
+    box-shadow:0 30px 80px rgba(0,0,0,0.25);
+    z-index:2;
+    position:relative;
+  }
+  h1 { font-size:2rem; margin-bottom:24px; }
+  p { font-size:1rem; margin-bottom:32px; color:#444; line-height:1.5; }
+  h2.big { font-size:1.6rem; margin-bottom:32px; }
+  button {
+    font-size:1rem;
+    padding:14px 32px;
+    border-radius:999px;
+    border:none;
+    cursor:pointer;
+    transition: transform 0.2s ease;
+    position:relative;
+  }
+  .yes { background:#ff4d6d; color:white; margin-right:12px; }
+  .no { background:#aaa; color:white; margin-left:12px; position:relative; }
+  .hidden { display:none; }
+  .heart {
+    position:fixed;
+    bottom:-20px;
+    font-size:24px;
+    animation:float 4s linear infinite;
+    opacity:0.8;
+  }
+  @keyframes float { from{transform:translateY(0);opacity:1} to{transform:translateY(-100vh);opacity:0} }
+</style>
+</head>
+<body>
+
+<!-- Step 0 -->
+<div class="card" id="step0">
+  <h1>YOU CLICKED THE LINK?</h1>
+  <p>Get ready for the cheesiest thing you will ever see.</p>
+  <button class="yes" id="yes0" onclick="nextStep(0)">Show me</button>
+</div>
+
+<!-- Step 1 -->
+<div class="card hidden" id="step1">
+  <h1>Babino</h1>
+  <p>I have a very serious question to ask. Are you ready?</p>
+  <button class="yes" id="yes1" onclick="nextStep(1)">Yes</button>
+</div>
+
+<!-- Step 2 -->
+<div class="card hidden" id="step2">
+  <h1>I have thought about it a lot</h1>
+  <p>And I need to ask you this.</p>
+  <button class="yes" id="yes2" onclick="nextStep(2)">Tell me</button>
+  <button class="no" id="no2">Oh no</button>
+</div>
+
+<!-- Step 3 -->
+<div class="card hidden" id="step3">
+  <h2 class="big">Do you want to be my Valentine?</h2>
+  <button class="yes" id="yes3" onclick="nextStep(3)">Yes</button>
+  <button class="no" id="no3">No</button>
+</div>
+
+<!-- Step 4 -->
+<div class="card hidden" id="step4">
+  <h1>SIMP</h1>
+  <p>I love you forever darlino.<br>And yes I mean <strong>FOREVER</strong></p>
+</div>
+
+<script>
+function nextStep(step){
+  document.getElementById(`step${step}`).classList.add("hidden");
+  document.getElementById(`step${step+1}`).classList.remove("hidden");
+  if(step===3) startHearts();
+}
+
+// Hearts for finale
+function startHearts(){
+  setInterval(()=>{
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.textContent="❤";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=Math.random()*20+20+"px";
+    heart.style.animationDuration=Math.random()*2+3+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),4000);
+  },200);
+}
+
+// Make No buttons dodge only when cursor approaches
+function makeNoDodge(noId, yesId){
+  const noBtn = document.getElementById(noId);
+  const yesBtn = document.getElementById(yesId);
+  let yesScale = 1;
+
+  noBtn.addEventListener('mouseenter', () => {
+    // Move No button randomly
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    noBtn.style.position = 'absolute';
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+
+    // Grow Yes slightly
+    yesScale += 0.15;
+    yesBtn.style.transform = `scale(${yesScale})`;
+  });
+}
+
+// Apply dodge effect to step2 and step3
+makeNoDodge('no2','yes2');
+makeNoDodge('no3','yes3');
+</script>
+
+</body>
+</html>
